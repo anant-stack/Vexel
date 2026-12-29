@@ -70,3 +70,6 @@ dialog p{color:var(--muted-fg);font-size:13px;line-height:1.5}
 .installBar small{display:block;color:var(--muted-fg);margin-top:2px}
 @media(max-width:560px){header{align-items:flex-start}.logo small{display:none}button,.fileBtn{padding:9px 10px;font-size:13px}main{padding:8px}.timelineWrap,.installBar{width:calc(100% - 16px)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}button:active{transform:none}}
+
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#111827;color:#fff;border:1px solid #e50914;padding:12px 18px;border-radius:14px;z-index:99;max-width:92vw;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.panel input[type=color]{height:38px;padding:2px}

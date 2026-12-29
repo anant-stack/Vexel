@@ -29,6 +29,67 @@
  <label>Text / Pill / Number<input id="pText" placeholder="Overlay text"><input id="pPill" placeholder="Pill label e.g. 2026"><input id="pNumber" type="number" placeholder="Counting number e.g. 495000"></label>
  <div class="row"><button id="splitBtn">Split</button><button id="dupBtn">Duplicate</button><button id="delBtn">Delete</button><button id="leftBtn">◀ Move</button><button id="rightBtn">Move ▶</button></div>
  <h3>Captions (one line per clip)</h3><textarea id="captions" aria-label="Captions, one line per clip" rows="4" placeholder="Paste script lines here…"></textarea><button id="applyCaptions">Apply to clips</button>
+
+ <h3>Templates Library</h3>
+ <label>Template<select id="templateSel">
+  <option value="decoding">Explainer / Decoding style</option>
+  <option value="fortune">Fortune &amp; Fall collapse</option>
+  <option value="product">Product ad</option>
+  <option value="travel">Travel vlog</option>
+  <option value="gaming">Gaming highlight</option>
+  <option value="podcast">Podcast clip</option></select></label>
+ <button id="applyTemplate" class="accent">Load Template</button>
+ <h3>Project</h3>
+ <div class="row"><button id="saveProject">Save</button><button id="loadProject">Load</button><button id="exportProject">Export JSON</button></div>
+ <label class="fileBtn">Import project<input id="importProject" type="file" accept=".json,application/json" hidden></label>
+ <h3>Layers / Overlays</h3>
+ <label>Kind<select id="ovKind"><option value="text">Text</option><option value="shape">Shape</option></select></label>
+ <label>Shape<select id="ovShape"><option>rect</option><option>circle</option><option>bar</option><option>arrow</option></select></label>
+ <label>Overlay text<input id="ovText" placeholder="e.g. WAIT FOR IT"></label>
+ <label>Position X / Y %<input id="ovX" type="range" min="0" max="100" value="50"><input id="ovY" type="range" min="0" max="100" value="22"></label>
+ <label>Size<input id="ovSize" type="range" min="20" max="160" value="64"></label>
+ <label>Colour / Background<input id="ovColor" type="color" value="#ffffff"><input id="ovBg" type="color" value="#e50914"></label>
+ <label class="chk"><input type="checkbox" id="ovBgOn"> Background pill</label>
+ <label>Animation<select id="ovAnim"><option>pop</option><option>slide</option><option>fade</option><option>none</option></select></label>
+ <label>Blend<select id="ovBlend"><option>normal</option><option>screen</option><option>multiply</option><option>overlay</option><option>difference</option></select></label>
+ <button id="addOverlay" class="accent">＋ Add Overlay Layer</button>
+ <div id="overlayList"></div>
+ <h3>Compositing</h3>
+ <label>Opacity<input id="proOpacity" type="range" min="0" max="1" step="0.05" value="1"></label>
+ <label>Blend mode<select id="proBlend"><option>normal</option><option>screen</option><option>multiply</option><option>overlay</option><option>soft-light</option><option>difference</option><option>lighten</option><option>darken</option></select></label>
+ <label>Rotation°<input id="proRotation" type="range" min="-180" max="180" value="0"></label>
+ <label>Blur<input id="proBlur" type="range" min="0" max="20" step="0.5" value="0"></label>
+ <label>Mask<select id="proMask"><option value="none">None</option><option value="circle">Circle</option><option value="rect">Rectangle</option><option value="rounded">Rounded</option><option value="letterbox">Letterbox</option></select></label>
+ <label>Mask size %<input id="proMaskSize" type="range" min="20" max="100" value="70"></label>
+ <label class="chk"><input type="checkbox" id="proChromaOn"> Chroma key (green screen)</label>
+ <label>Key colour<input id="proChromaColor" type="color" value="#00ff00"></label>
+ <label>Key tolerance<input id="proChromaTol" type="range" min="5" max="150" value="60"></label>
+ <h3>Colour (Lightroom-style)</h3>
+ <label>Brightness<input id="proBri" type="range" min="40" max="180" value="100"></label>
+ <label>Contrast<input id="proCon" type="range" min="40" max="180" value="100"></label>
+ <label>Saturation<input id="proSat" type="range" min="0" max="250" value="100"></label>
+ <label>Hue shift<input id="proHue" type="range" min="-180" max="180" value="0"></label>
+ <label>Temperature<input id="proTemp" type="range" min="-100" max="100" value="0"></label>
+ <label>Tint<input id="proTint" type="range" min="-100" max="100" value="0"></label>
+ <label>Vignette<input id="proVig" type="range" min="0" max="100" value="0"></label>
+ <label>LUT preset<select id="proLut"><option value="none">None</option><option value="tealorange">Teal &amp; Orange</option><option value="bw">Black &amp; White</option><option value="vintage">Vintage</option><option value="neon">Neon</option><option value="faded">Faded Film</option><option value="moody">Moody</option><option value="golden">Golden Hour</option></select></label>
+ <label>Colour wheels — shadows / mids / highlights<input id="proWheelShadow" type="color" value="#1b2a6b"><input id="proWheelMid" type="color" value="#000000"><input id="proWheelHigh" type="color" value="#ffb37a"></label>
+ <label>Wheel strength<input id="proWheelAmt" type="range" min="0" max="100" value="0"></label>
+ <h3>Keyframes &amp; Speed</h3>
+ <label>Parameter<select id="kfParam"><option value="opacity">Opacity</option><option value="zoom">Zoom</option><option value="panX">Pan X</option><option value="panY">Pan Y</option><option value="rotation">Rotation</option><option value="blur">Blur</option></select></label>
+ <div class="row"><button id="addKf">＋ Keyframe at playhead</button><button id="clearKf">Clear</button></div>
+ <div id="kfList">No keyframes yet</div>
+ <label>Speed ramp start → end<input id="proSpeedA" type="range" min="0.1" max="4" step="0.05" value="1"><input id="proSpeedB" type="range" min="0.1" max="4" step="0.05" value="1"></label>
+ <label class="chk"><input type="checkbox" id="proStab"> Stabilize (experimental crop)</label>
+ <h3>Audio Mixer</h3>
+ <label>Master volume<input id="mixMaster" type="range" min="0" max="1" step="0.05" value="0.5"></label>
+ <label>Bass EQ<input id="mixBass" type="range" min="-15" max="15" step="1" value="0"></label>
+ <label>Treble EQ<input id="mixTreble" type="range" min="-15" max="15" step="1" value="0"></label>
+ <label>Clip fade in / out (s)<input id="proFadeIn" type="range" min="0" max="3" step="0.1" value="0"><input id="proFadeOut" type="range" min="0" max="3" step="0.1" value="0"></label>
+ <h3>Auto Captions</h3>
+ <div class="row"><button id="autoCaptions">Auto-time script</button><button id="voiceCaptions">🎙 Voice captions</button></div>
+ <div class="row"><button id="exportSrt">Export SRT</button></div>
+ <label class="fileBtn">Import SRT<input id="importSrt" type="file" accept=".srt,text/plain" hidden></label>
  <h3>Export</h3><select id="exportFmt" aria-label="Export format"><option value="auto">Auto (MP4 if supported, else WebM)</option><option value="webm">WebM</option><option value="mp4">MP4</option></select><div id="exportStatus"></div>
 </aside>
 </main>
@@ -42,4 +103,5 @@
 <label>AI provider<select id="aiProvider"><option value="local">Local rules (free, no key)</option><option value="gemini">Gemini</option><option value="openrouter">OpenRouter</option></select></label>
 <div class="row"><button id="saveSettings" class="accent">Save</button><button id="closeSettings">Close</button></div></dialog>
 <dialog id="installDlg" aria-labelledby="installTitle"><h3 id="installTitle">Install Vexel</h3><p id="installSteps"></p><div class="row"><button id="closeInstall" class="accent">Got it</button></div></dialog>
-<script src="motion.js"></script><script src="app.js"></script></body></html>
+<div id="toast" role="status" hidden></div>
+<script src="motion.js"></script><script src="app.js"></script><script src="pro.js"></script></body></html>

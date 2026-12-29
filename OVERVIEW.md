@@ -57,3 +57,10 @@ The generated clip is added to the timeline and previewed; edit its template/tex
 - PWA install needs HTTPS hosting (e.g. GitHub Pages). Desktop `.exe`/`.dmg` and Android `.apk`
   build configs are included (BUILD.md) but must be built on each target system/toolchain.
 - Large/long projects are limited by device RAM. AI keys are yours; free tiers have quotas.
+
+## Pro upgrade (v2)
+Multi-layer overlays, blend modes, masks, chroma key, Lightroom-style colour +
+LUTs + colour wheels, keyframes, speed ramping, audio mixer/EQ, auto captions
+(script/voice/SRT), templates library (explainer/Decoding-style, collapse,
+product, travel, gaming, podcast), project save/load/autosave, error recovery.
+See ROADMAP.md for desktop/Android/iOS/store phases and honest limits.

@@ -39,12 +39,21 @@ function draw(){
  // transition in (first 0.35s)
  let alpha=1,slide=0,shake=0,flash=0,zoomT=0;
  if(at.local<0.35){const q=at.local/0.35;if(c.trans==='fade')alpha=q;if(c.trans==='slide')slide=(1-q)*W*0.6;if(c.trans==='shake')shake=(1-q)*18;if(c.trans==='flash')flash=1-q;if(c.trans==='zoom')zoomT=(1-q)*0.6;if(c.trans==='glitch')shake=(1-q)*26;if(c.trans==='lightleak')flash=(1-q)*0.55}
- const zoom=(c.zoomA+(c.zoomB-c.zoomA)*p)*(1+zoomT);
- ctx.save();ctx.globalAlpha=alpha;ctx.filter=FILTERS[c.filter]||'none';
- ctx.translate(W/2+slide+(shake?(Math.random()-.5)*shake:0),H/2+(shake?(Math.random()-.5)*shake:0));ctx.scale(zoom,zoom);ctx.translate(-W/2+c.panX*p,-H/2+c.panY*p);
+ const pr=window.VexelPro?VexelPro.ensure(c):null;
+ const zoomBase=pr?VexelPro.kfVal(c,'zoom',c.zoomA+(c.zoomB-c.zoomA)*p,p):c.zoomA+(c.zoomB-c.zoomA)*p;
+ const zoom=zoomBase*(1+zoomT)*(pr&&pr.stab?1.08:1);
+ const panX=pr?VexelPro.kfVal(c,'panX',c.panX*p,p):c.panX*p;
+ const panY=pr?VexelPro.kfVal(c,'panY',c.panY*p,p):c.panY*p;
+ ctx.save();ctx.globalAlpha=alpha*(pr?VexelPro.kfVal(c,'opacity',pr.opacity,p):1);
+ ctx.globalCompositeOperation=pr?pr.blend:'normal';
+ ctx.filter=(FILTERS[c.filter]||'none')+(pr?VexelPro.filterFor(c,p):'');
+ if(pr)VexelPro.maskPath(ctx,W,H,pr);
+ ctx.translate(W/2+slide+(shake?(Math.random()-.5)*shake:0),H/2+(shake?(Math.random()-.5)*shake:0));
+ if(pr)ctx.rotate(VexelPro.kfVal(c,'rotation',pr.rotation,p)*Math.PI/180);
+ ctx.scale(zoom,zoom);ctx.translate(-W/2+panX,-H/2+panY);
  if(c.el&&(c.type==='video'||c.type==='image')){
    const el=c.el,iw=el.videoWidth||el.naturalWidth||W,ih=el.videoHeight||el.naturalHeight||H,s=Math.max(W/iw,H/ih);
-   try{ctx.drawImage(el,(W-iw*s)/2,(H-ih*s)/2,iw*s,ih*s)}catch(e){}
+   try{if(pr&&pr.chromaOn&&VexelPro.chromaDraw(ctx,el,(W-iw*s)/2,(H-ih*s)/2,iw*s,ih*s,pr)){}else ctx.drawImage(el,(W-iw*s)/2,(H-ih*s)/2,iw*s,ih*s)}catch(e){}
  }else{
    const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'hsl('+c.hue+',70%,22%)');g.addColorStop(1,'hsl('+((c.hue+60)%360)+',80%,8%)');
    ctx.fillStyle=g;ctx.fillRect(-W*0.3,-H*0.3,W*1.6,H*1.6);
@@ -61,6 +70,7 @@ function draw(){
    ctx.strokeStyle='#ff2a2a';ctx.lineWidth=Math.max(5,H*0.012);ctx.beginPath();ctx.moveTo(W*0.72,H*0.40);ctx.lineTo(W*0.84,H*0.58);ctx.stroke();
    ctx.fillStyle='#ff2a2a';ctx.beginPath();ctx.moveTo(W*0.84,H*0.62);ctx.lineTo(W*0.80,H*0.55);ctx.lineTo(W*0.88,H*0.55);ctx.closePath();ctx.fill()}
  if(window.VexelMotion)VexelMotion.draw(ctx,W,H,c,p,at.local);
+ if(pr)VexelPro.drawOverlays(ctx,W,H,c,p,at.local);
  if(c.caption){ // word-highlight captions in safe zone
    const words=c.caption.split(/\s+/),active=Math.floor(p*words.length);
    ctx.font='800 '+Math.round(H*0.042)+'px system-ui';
@@ -71,8 +81,8 @@ function draw(){
  if($('safeZone').checked){ctx.strokeStyle='rgba(0,255,170,.5)';ctx.setLineDash([8,8]);ctx.lineWidth=2;ctx.strokeRect(W*0.05,H*0.05,W*0.9,H*0.82);ctx.setLineDash([])}
  updatePlayhead()}
 // playback + synth audio
-let AC=null,master=null,exportDest=null,lastClipId=null;
-function audio(){if(AC)return AC;AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=0.5;master.connect(AC.destination);return AC}
+let AC=null,master=null,exportDest=null,lastClipId=null,bassNode=null,trebleNode=null;
+function audio(){if(AC)return AC;AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=0.5;bassNode=AC.createBiquadFilter();bassNode.type='lowshelf';bassNode.frequency.value=200;trebleNode=AC.createBiquadFilter();trebleNode.type='highshelf';trebleNode.frequency.value=4000;master.connect(bassNode);bassNode.connect(trebleNode);trebleNode.connect(AC.destination);return AC}
 function tone(f,t0,dur,type,vol,dest){const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(vol||0.15,t0);g.gain.exponentialRampToValueAtTime(0.001,t0+dur);o.connect(g);g.connect(master);if(dest)g.connect(dest);o.start(t0);o.stop(t0+dur)}
 function sfxFor(c,dest){if(!$('sfxToggle').checked)return;audio();const t=AC.currentTime+0.02;
  tone(180,t,0.18,'sawtooth',0.05,dest); // whoosh-ish impact
@@ -83,7 +93,8 @@ function tick(ts){if(!playing)return;const dt=Math.min(0.05,(ts-lastTs)/1000||0)
  if(playT>=total()){playT=0;playing=false;$('playBtn').textContent='▶ Play';draw();return}
  const at=clipAt(playT);
  if(at&&at.clip.id!==lastClipId){lastClipId=at.clip.id;sfxFor(at.clip,exportDest);
-   clips.forEach(c=>{if(c.el&&c.type==='video'){if(c===at.clip){c.el.currentTime=Math.min(at.local*c.speed,c.el.duration||at.local);c.el.playbackRate=c.speed;c.el.volume=c.vol;c.el.play().catch(()=>{})}else c.el.pause()}})}
+   clips.forEach(c=>{if(c.el&&c.type==='video'){if(c===at.clip){c.el.currentTime=Math.min(at.local*c.speed,c.el.duration||at.local);c.el.playbackRate=window.VexelPro?VexelPro.lerp(VexelPro.ensure(c).speedA,VexelPro.ensure(c).speedB,Math.min(1,at.local/c.dur)):c.speed;c.el.volume=c.vol;c.el.play().catch(()=>{})}else c.el.pause()}})}
+ const at2=clipAt(playT);if(at2&&at2.clip.el&&at2.clip.type==='video'&&window.VexelPro){const pr2=VexelPro.ensure(at2.clip);let v=at2.clip.vol;if(pr2.fadeIn>0)v*=Math.min(1,at2.local/pr2.fadeIn);if(pr2.fadeOut>0)v*=Math.min(1,(at2.clip.dur-at2.local)/pr2.fadeOut);try{at2.clip.el.volume=Math.max(0,Math.min(1,v))}catch(e){}}
  draw();requestAnimationFrame(tick)}
 $('playBtn').onclick=()=>{if(!clips.length)demo();audio();AC.resume();playing=!playing;$('playBtn').textContent=playing?'⏸ Pause':'▶ Play';lastTs=performance.now();lastClipId=null;if(playing)requestAnimationFrame(tick);else clips.forEach(c=>c.el&&c.el.pause&&c.el.pause())};
 $('scrub').oninput=e=>{playT=total()*e.target.value/1000;draw()};
@@ -195,6 +206,9 @@ $('exportBtn').onclick=async()=>{
  playT=0;playing=true;lastTs=performance.now();lastClipId=null;$('playBtn').textContent='⏸ Pause';
  rec.start(250);requestAnimationFrame(tick);
  const iv=setInterval(()=>{if(!playing||playT>=total()-0.05){clearInterval(iv);setTimeout(()=>rec.state!=='inactive'&&rec.stop(),300)}},200)};
+window.VexelAPI={clips:()=>clips,sel,draw,renderTimeline,syncPanel,mkClip,clipAt,playT:()=>playT,
+ setClips:list=>{clips=list;selId=clips[0]?.id||null;playT=0;renderTimeline();syncPanel();draw()},
+ setMasterVol:v=>{audio();master.gain.value=v},setEQ:(b,t)=>{audio();if(bassNode)bassNode.gain.value=b;if(trebleNode)trebleNode.gain.value=t}};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 demo();
 
