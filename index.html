@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Vexel Editor</title><meta name="theme-color" content="#0f172a"><meta name="description" content="Vexel — free professional video editor and creator with AI editing agent. Web app + installable on phone, Windows, Mac, Linux, Android."><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Vexel"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="logo"><img src="icons/icon-192.png" alt="Vexel logo"><span>Vexel<small>Video Editor &amp; Creator</small></span></div><div class="hbtns"><button id="fortuneBtn" class="accent">Fortune &amp; Fall Preset</button><button id="installBtn" hidden>Install App</button><button id="settingsBtn">Settings</button><button id="exportBtn" class="accent">Export</button></div></header>
+<div class="installBar" id="installBar" hidden><p><b>Install Vexel on this device</b><small id="installHint">Full-screen app, works offline after first load.</small></p><button id="installBtn2" class="accent">Install</button><button id="installDismiss" aria-label="Dismiss install prompt">Later</button></div>
+<main>
+<section class="stageWrap">
+ <div class="toolbar">
+  <select id="ratio" aria-label="Aspect ratio"><option value="16:9">16:9</option><option value="9:16">9:16</option><option value="1:1">1:1</option><option value="4:5">4:5</option></select>
+  <label class="fileBtn">＋ Media<input id="mediaInput" type="file" accept="video/*,image/*,audio/*" multiple hidden></label>
+  <button id="demoBtn">Demo Clips</button><button id="textBtn">＋ Text</button><button id="captionBtn">＋ Captions</button>
+  <label class="chk"><input type="checkbox" id="safeZone" checked> Safe zone</label>
+  <label class="chk"><input type="checkbox" id="sfxToggle" checked> SFX/BGM</label>
+ </div>
+ <div id="stageBox"><canvas id="stage" width="1280" height="720"></canvas></div>
+ <div class="transport"><button id="playBtn">▶ Play</button><span id="timeLabel">0.0 / 0.0s</span><input id="scrub" aria-label="Scrub timeline" type="range" min="0" max="1000" value="0"></div>
+ <div class="aiBox"><input id="motionPrompt" aria-label="Prompt to motion graphics" placeholder="Prompt to Motion: e.g. red chart crashing, $2.7B counting, BANKRUPT pill"><button id="motionGenBtn" class="accent">Generate Motion</button><span id="motionStatus"></span></div>
+ <div class="aiBox"><input id="aiPrompt" aria-label="AI editing agent prompt" placeholder="AI Agent: e.g. make it fast, dark red, big number 495000, pill BANKRUPT"><button id="aiBtn" class="accent">AI Edit</button><span id="aiStatus"></span></div>
+</section>
+<aside class="panel">
+ <h3>Selected Clip</h3><div id="selName">None — tap a clip</div>
+ <label>Duration (s)<input id="pDur" type="range" min="0.5" max="15" step="0.1"></label>
+ <label>Speed<input id="pSpeed" type="range" min="0.25" max="3" step="0.05"></label>
+ <label>Volume<input id="pVol" type="range" min="0" max="1" step="0.05"></label>
+ <label>Zoom start → end<input id="pZoomA" type="range" min="1" max="2.5" step="0.05"><input id="pZoomB" type="range" min="1" max="2.5" step="0.05"></label>
+ <label>Pan X / Y<input id="pPanX" type="range" min="-200" max="200"><input id="pPanY" type="range" min="-200" max="200"></label>
+ <label>Filter / Grade<select id="pFilter"><option value="none">None</option><option value="darkred">Dark Red Stage</option><option value="cinematic">Cinematic</option><option value="vivid">Vivid</option><option value="mono">Mono</option><option value="warm">Warm</option><option value="cold">Cold</option></select></label>
+ <label>Transition in<select id="pTrans"><option>cut</option><option>fade</option><option>slide</option><option>zoom</option><option>shake</option><option>flash</option><option>glitch</option><option>lightleak</option></select></label>
+ <label>Motion Template<select id="pMotion"></select></label>
+ <label>Text / Pill / Number<input id="pText" placeholder="Overlay text"><input id="pPill" placeholder="Pill label e.g. 2026"><input id="pNumber" type="number" placeholder="Counting number e.g. 495000"></label>
+ <div class="row"><button id="splitBtn">Split</button><button id="dupBtn">Duplicate</button><button id="delBtn">Delete</button><button id="leftBtn">◀ Move</button><button id="rightBtn">Move ▶</button></div>
+ <h3>Captions (one line per clip)</h3><textarea id="captions" aria-label="Captions, one line per clip" rows="4" placeholder="Paste script lines here…"></textarea><button id="applyCaptions">Apply to clips</button>
+ <h3>Export</h3><select id="exportFmt" aria-label="Export format"><option value="auto">Auto (MP4 if supported, else WebM)</option><option value="webm">WebM</option><option value="mp4">MP4</option></select><div id="exportStatus"></div>
+</aside>
+</main>
+<section class="timelineWrap"><div class="tlHead"><b>Timeline</b><span>Tap clip to select · drag to reorder · playhead = red line</span><button id="zoomOut" aria-label="Zoom timeline out">−</button><button id="zoomIn" aria-label="Zoom timeline in">＋</button></div>
+<div id="timeline"><div id="playhead"></div><div class="trackLabel">V1</div><div id="trackV" class="track"></div><div class="trackLabel">TEXT</div><div id="trackT" class="track small"></div><div class="trackLabel">AUDIO</div><div id="trackA" class="track small"></div></div></section>
+
+<dialog id="settingsDlg"><h3>Settings — your own keys</h3><p>Keys stay in this browser (localStorage). Never share them in chat.</p>
+<label>Gemini API key<input id="geminiKey" type="password" autocomplete="off"></label>
+<label>OpenRouter API key<input id="orKey" type="password" autocomplete="off"></label>
+<label>OpenRouter model<input id="orModel" value="openrouter/free"></label>
+<label>AI provider<select id="aiProvider"><option value="local">Local rules (free, no key)</option><option value="gemini">Gemini</option><option value="openrouter">OpenRouter</option></select></label>
+<div class="row"><button id="saveSettings" class="accent">Save</button><button id="closeSettings">Close</button></div></dialog>
+<dialog id="installDlg" aria-labelledby="installTitle"><h3 id="installTitle">Install Vexel</h3><p id="installSteps"></p><div class="row"><button id="closeInstall" class="accent">Got it</button></div></dialog>
+<script src="motion.js"></script><script src="app.js"></script></body></html>
