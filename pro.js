@@ -103,7 +103,10 @@ function drawOverlays(ctx,W,H,c,p,local){
     ctx.translate(o.x/100*W+slide,o.y/100*H);
     ctx.rotate((o.rotation||0)*Math.PI/180);
     ctx.scale(pop,pop);
-    if(o.kind==='shape'){
+    if(o.kind==='element'&&window.VexelElements){
+      const el=window.VexelElements.byId(o.element);
+      if(el)window.VexelElements.draw(ctx,el,o.size*H/320,o.color,o.bg);
+    }else if(o.kind==='shape'){
       ctx.fillStyle=o.color;
       if(o.shape==='circle'){ctx.beginPath();ctx.arc(0,0,o.size*H/200,0,7);ctx.fill();}
       else if(o.shape==='bar')ctx.fillRect(-o.size*W/200,-H*0.012,o.size*W/100,H*0.024);
@@ -250,7 +253,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     if(!c)return;ensure(c).overlays.forEach((o,i)=>{
       const row=document.createElement('div');row.className='row';
       const label=document.createElement('span');
-      label.textContent=(i+1)+'. '+(o.kind==='shape'?o.shape:o.text)+' ('+o.anim+')';
+      label.textContent=(i+1)+'. '+(o.kind==='element'?o.text+' (element)':o.kind==='shape'?o.shape:o.text)+' ('+o.anim+')';
       const del=document.createElement('button');del.textContent='✕';del.setAttribute('aria-label','Delete overlay');
       del.onclick=()=>{ensure(c).overlays.splice(i,1);renderOverlays();api.draw();};
       row.append(label,del);box.append(row);});}

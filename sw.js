@@ -1,6 +1,6 @@
 'use strict';
-const CACHE = 'vexel-v3';
-const CORE = ['./','index.html','style.css','motion.js','app.js','pro.js','manifest.webmanifest','icon.svg',
+const CACHE = 'vexel-v4';
+const CORE = ['./','index.html','style.css','motion.js','app.js','elements.js','pro.js','manifest.webmanifest','icon.svg',
   'icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));

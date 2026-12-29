@@ -42,6 +42,14 @@
  <h3>Project</h3>
  <div class="row"><button id="saveProject">Save</button><button id="loadProject">Load</button><button id="exportProject">Export JSON</button></div>
  <label class="fileBtn">Import project<input id="importProject" type="file" accept=".json,application/json" hidden></label>
+ <h3>Elements — free library</h3>
+ <input id="elementSearch" type="search" aria-label="Search elements" placeholder="Search elements: arrow, badge, frame, heart…">
+ <div id="elementCats" class="elCats" role="group" aria-label="Element categories"></div>
+ <div id="elementCount" class="elCount"></div>
+ <div id="elementsGrid" class="elGrid"></div>
+ <label>Element size<input id="elementSize" type="range" min="40" max="260" value="110"></label>
+ <label class="chk"><input type="checkbox" id="elementColorOn"> Custom colour</label>
+ <label>Element colour<input id="elementColor" type="color" value="#e50914"></label>
  <h3>Layers / Overlays</h3>
  <label>Kind<select id="ovKind"><option value="text">Text</option><option value="shape">Shape</option></select></label>
  <label>Shape<select id="ovShape"><option>rect</option><option>circle</option><option>bar</option><option>arrow</option></select></label>
@@ -104,4 +112,4 @@
 <div class="row"><button id="saveSettings" class="accent">Save</button><button id="closeSettings">Close</button></div></dialog>
 <dialog id="installDlg" aria-labelledby="installTitle"><h3 id="installTitle">Install Vexel</h3><p id="installSteps"></p><div class="row"><button id="closeInstall" class="accent">Got it</button></div></dialog>
 <div id="toast" role="status" hidden></div>
-<script src="motion.js"></script><script src="app.js"></script><script src="pro.js"></script></body></html>
+<script src="motion.js"></script><script src="app.js"></script><script src="elements.js"></script><script src="pro.js"></script></body></html>

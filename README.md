@@ -8,6 +8,7 @@ Runs in any modern browser: phone, Android, iPhone, laptop, PC, Mac. Installable
 - Trim (duration), speed, volume, keyframe zoom start→end, pan X/Y
 - Transitions: cut, fade, slide, zoom, shake, flash
 - Filters/grades: Dark Red Stage, Cinematic, Vivid, Mono, Warm, Cold
+- Elements library: 62 free code-generated elements (shapes, arrows, stickers, badges, frames, gradients, icons), searchable, click-to-add overlay layers
 - Motion graphics: counting numbers, pill labels, big text, falling red arrow
 - Word-highlight captions in safe zone (toggleable guide)
 - Synthesized SFX (whoosh/impact, cash ting, notification) + dark BGM, mixed into export

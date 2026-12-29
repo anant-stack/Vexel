@@ -28,6 +28,15 @@ They use the clip's Text / Pill / Number fields, so edit those to customise each
 Open-source references checked (ideas only, no code copied): hyperframes (Apache-2.0),
 openmotion (Apache-2.0), motion-canvas (MIT), video-shotcraft (Apache-2.0) — attribution in `motion.js`.
 
+
+## Elements Library — free Canva-style section (62 elements)
+Side panel → **Elements — free library**: searchable, category chips
+(Shapes, Arrows, Stickers, Badges, Frames, Gradients, Icons), live canvas
+thumbnails. Tap any element → added as an overlay layer on the selected clip
+(pop animation, size + custom colour controls, removable in Layers list,
+rendered in preview and export). Every element is original code-drawn canvas
+art in `elements.js` — no Canva assets, completely free, works offline.
+
 ## Prompt-to-Motion-Graphics ✨
 Type a prompt, tap **Generate Motion** — Vexel creates the animation for you, completely free:
 - Example: `red chart crashing, $2.7B counting, BANKRUPT pill`
